@@ -4,7 +4,7 @@ Use this file after pushing the project to GitHub.
 
 ## File to publish
 
-Your GitHub Pages-ready policy page is:
+Your GitHub Pages-ready policy page source file is:
 
 `docs/privacy-policy.html`
 
@@ -19,13 +19,15 @@ Your GitHub Pages-ready policy page is:
    - `Folder`: `/ (root)`
 5. Save.
 
+Because GitHub Pages is published from the `docs` folder, that folder becomes the site root.
+
 After GitHub Pages is enabled, your privacy policy URL will be:
 
-`https://YOUR_GITHUB_USERNAME.github.io/REPOSITORY_NAME/docs/privacy-policy.html`
+`https://YOUR_GITHUB_USERNAME.github.io/REPOSITORY_NAME/privacy-policy.html`
 
 Example:
 
-`https://monk224.github.io/habit-tracker-android/docs/privacy-policy.html`
+`https://monk224.github.io/habit-tracker-android/privacy-policy.html`
 
 ## What to paste into Play Console
 
