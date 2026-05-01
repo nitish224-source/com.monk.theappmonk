@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Android 11 and below (API ≤ 30): Full-backup / Auto-backup rules.
+    Referenced by android:fullBackupContent in the manifest.
+    We exclude the Room WAL/SHM files (they are rebuilt automatically) and the
+    DataStore preferences file (theme preference will reset to system default after
+    restore, which is safe). The main database IS backed up so the user's habits
+    survive device switches.
+-->
+<full-backup-content>
+    <!-- Exclude Room write-ahead log — rebuilt on next DB open -->
+    <exclude domain="database" path="habit_tracker.db-wal" />
+    <exclude domain="database" path="habit_tracker.db-shm" />
+    <!-- Exclude DataStore proto file; theme preference resets gracefully -->
+    <exclude domain="file" path="datastore/" />
+</full-backup-content>

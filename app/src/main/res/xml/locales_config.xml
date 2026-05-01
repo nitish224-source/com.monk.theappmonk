@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Declares the locales this app supports.
+    Required for per-app language preferences (Android 13+, API 33).
+    Add entries here as translations are added to res/values-<locale>/.
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+</locale-config>

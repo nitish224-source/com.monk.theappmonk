@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Habit Tracker – Daily Goals</string>
+    <string name="app_description">Track daily habits, set reminders, and build streaks to reach your goals.</string>
+
+    <!-- Notification strings -->
+    <string name="notification_channel_name">Habit Reminders</string>
+    <string name="notification_channel_description">Daily reminders to complete your habits</string>
+    <string name="notification_action_complete">Mark as Complete</string>
+    <string name="notification_content_text">Time to complete your habit.</string>
+
+    <!-- Permission rationale strings (shown in runtime permission dialogs) -->
+    <string name="permission_notifications_rationale">Habit Tracker needs notification permission to send you daily reminders for your habits.</string>
+    <string name="permission_calendar_rationale">Habit Tracker can sync your reminders to your calendar. Grant access to enable this optional feature.</string>
+    <string name="permission_activity_rationale">Habit Tracker can suggest habits based on your physical activity. Grant access to enable this optional feature.</string>
+    <string name="permission_exact_alarm_rationale">Habit Tracker needs permission to schedule reminders at the exact time you set.</string>
+
+    <!-- Accessibility content descriptions -->
+    <string name="cd_mark_complete">Mark habit as complete</string>
+    <string name="cd_add_habit">Add new habit</string>
+    <string name="cd_edit_habit">Edit habit</string>
+    <string name="cd_delete_habit">Delete habit</string>
+    <string name="cd_completion_ring">Completion progress ring</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Android 12+ (API ≥ 31): Cloud-backup and device-transfer rules.
+    Referenced by android:dataExtractionRules in the manifest.
+    Same rationale as backup_rules.xml above.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="habit_tracker.db-wal" />
+        <exclude domain="database" path="habit_tracker.db-shm" />
+        <exclude domain="file"     path="datastore/" />
+    </cloud-backup>
+    <device-transfer>
+        <!-- Transfer everything except transient WAL/SHM files. -->
+        <exclude domain="database" path="habit_tracker.db-wal" />
+        <exclude domain="database" path="habit_tracker.db-shm" />
+    </device-transfer>
+</data-extraction-rules>

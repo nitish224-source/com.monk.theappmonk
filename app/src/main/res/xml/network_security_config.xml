@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network Security Configuration
+    Play Store requires apps targeting API 28+ to opt-in to cleartext if needed.
+    HabitTracker has no network calls — cleartext is blocked entirely.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- Trust the device's system CAs only (no user-installed CAs in release). -->
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <debug-overrides>
+        <!-- Allow user-installed CAs in debug builds for Charles/Flipper proxies. -->
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

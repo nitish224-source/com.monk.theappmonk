@@ -1,0 +1,95 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Signature-only permission for app-internal broadcast actions. -->
+    <permission
+        android:name="${applicationId}.permission.INTERNAL_BROADCAST"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="${applicationId}.permission.INTERNAL_BROADCAST" />
+
+    <!-- ── Permissions ──────────────────────────────────────────────────────── -->
+
+    <!-- Required to display habit reminder notifications on API 33+. -->
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS"
+        android:minSdkVersion="33" />
+
+    <!-- Required to reschedule alarms after device reboot. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+        SCHEDULE_EXACT_ALARM (API 31–32) requires the user to grant it via the
+        system Special App Access settings screen.  The app falls back to inexact
+        alarms if the permission is not granted (see AlarmScheduler).
+    -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <!--
+        We intentionally avoid USE_EXACT_ALARM (a restricted permission on Play).
+        The app uses SCHEDULE_EXACT_ALARM when available and degrades gracefully
+        to inexact alarms when exact access is denied.
+    -->
+
+    <!-- Optional: sync habits to the device calendar. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+
+    <!-- Optional: suggest habits based on physical activity. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <!-- Required if any dependency makes HTTPS calls (e.g. GMS, Coil). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- ── Application ──────────────────────────────────────────────────────── -->
+
+    <application
+        android:name=".HabitApplication"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:label="@string/app_name"
+        android:description="@string/app_description"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:hardwareAccelerated="true"
+        android:localeConfig="@xml/locales_config"
+        android:theme="@style/Theme.App">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:enableOnBackInvokedCallback="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Reminder receivers: reminder/activity are internal; mark-complete is exported for notification action delivery. -->
+        <receiver
+            android:name=".reminder.ReminderReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".reminder.MarkCompleteReceiver"
+            android:exported="true"
+            android:permission="${applicationId}.permission.INTERNAL_BROADCAST" />
+        <receiver
+            android:name=".reminder.ActivityTransitionReceiver"
+            android:exported="false" />
+
+        <!-- Boot receiver must be exported to receive BOOT_COMPLETED system broadcast. -->
+        <receiver
+            android:name=".reminder.BootReceiver"
+            android:exported="true"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
